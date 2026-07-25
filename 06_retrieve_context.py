@@ -59,8 +59,13 @@ client = chromadb.PersistentClient(
     path=str(DB_PATH),
     settings=Settings(anonymized_telemetry=False),
 )
-# Open existing collection (fails if database/collection does not exist)
-collection = client.get_collection(COLLECTION_NAME)
+
+try:
+    collection = client.get_collection(COLLECTION_NAME)
+except NotFoundError:
+    print("Chroma collection not found. Creating vector store...")
+    chroma_module.create_vector_store()
+    collection = client.get_collection(COLLECTION_NAME)
 
 
 def retrieve_context(query: str, k: int = 4) -> List[Dict[str, Any]]:
