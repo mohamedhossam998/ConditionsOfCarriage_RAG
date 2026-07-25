@@ -34,7 +34,7 @@ List of retrieved chunk dictionaries from ChromaDB populated with metadata and s
     ...
 ]
 """
-
+from chromadb.errors import NotFoundError
 from importlib import import_module
 from pathlib import Path
 import sys
